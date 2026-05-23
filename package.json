@@ -58,7 +58,7 @@
     "@ai-sdk/perplexity": "^3.0.33",
     "@ai-sdk/togetherai": "^2.0.51",
     "@ai-sdk/xai": "^3.0.89",
-    "@openrouter/ai-sdk-provider": "^2.1.1",
+    "@openrouter/ai-sdk-provider": "^2.9.0",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-slot": "^1.2.4",
     "ai": "^6.0.71",
