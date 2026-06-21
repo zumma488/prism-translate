@@ -217,6 +217,120 @@ describe('translationExecutionService', () => {
     ]);
   });
 
+  it('executes a single target language with a single selected model', async () => {
+    translateTextMock.mockResolvedValue([
+      {
+        language: 'Japanese',
+        code: 'ja',
+        text: 'こんにちは',
+        tone: 'neutral',
+        confidence: 95,
+      },
+    ]);
+
+    const result = await executeFullTranslationFlow({
+      inputText: 'hello',
+      targetLanguages: ['Japanese'],
+      languageModels: {
+        Japanese: ['anthropic:claude-3.5-sonnet'],
+      },
+      activeModelKey: 'openai:gpt-4o',
+      providers,
+      enabledModels,
+      executionMode: 'browser-direct',
+    });
+
+    expect(translateTextMock).toHaveBeenCalledTimes(1);
+    expect(translateTextMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        targetLanguages: ['Japanese'],
+        modelId: 'claude-3.5-sonnet',
+        provider: expect.objectContaining({ id: 'anthropic' }),
+      }),
+    );
+    expect(result.taskViews).toEqual([
+      expect.objectContaining({
+        taskKey: 'Japanese:anthropic:claude-3.5-sonnet',
+        status: 'success',
+      }),
+    ]);
+  });
+
+  it('passes sourceLanguage to browser-direct translation tasks', async () => {
+    translateTextMock.mockResolvedValue([
+      {
+        language: 'French',
+        code: 'fr',
+        text: 'Bonjour',
+        tone: 'neutral',
+        confidence: 95,
+      },
+    ]);
+
+    await executeFullTranslationFlow({
+      inputText: 'hello',
+      sourceLanguage: 'English',
+      targetLanguages: ['French'],
+      languageModels: {
+        French: ['openai:gpt-4o'],
+      },
+      activeModelKey: 'openai:gpt-4o',
+      providers,
+      enabledModels,
+      executionMode: 'browser-direct',
+    });
+
+    expect(translateTextMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        sourceLanguage: 'English',
+      }),
+    );
+  });
+
+  it('passes sourceLanguage through the server-proxy request payload', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          language: 'French',
+          code: 'fr',
+          text: 'Bonjour',
+          tone: 'neutral',
+          confidence: 96,
+          modelName: 'GPT-4o',
+          providerName: 'OpenAI',
+          taskKey: 'French:openai:gpt-4o',
+        }),
+        {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        },
+      ),
+    );
+
+    await executeFullTranslationFlow({
+      inputText: 'hello',
+      sourceLanguage: 'English',
+      targetLanguages: ['French'],
+      languageModels: {
+        French: ['openai:gpt-4o'],
+      },
+      activeModelKey: 'openai:gpt-4o',
+      providers,
+      enabledModels,
+      executionMode: 'server-proxy',
+    });
+
+    const requestInit = fetchSpy.mock.calls[0][1] as RequestInit;
+    expect(JSON.parse(requestInit.body as string)).toEqual(
+      expect.objectContaining({
+        sourceLanguage: 'English',
+        targetLanguage: 'French',
+      }),
+    );
+  });
+
   it('lets a provider override the global execution mode to server-proxy', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(

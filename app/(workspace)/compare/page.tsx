@@ -1,5 +1,5 @@
 import { TranslatorPageClient } from '@/app/providers/TranslatorPageClient';
 
-export default function HomePage() {
+export default function ComparePage() {
   return <TranslatorPageClient />;
 }

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Header from './components/Header';
 import TranslationInput from './components/TranslationInput';
 import { useAppSettings } from './features/settings/hooks/useAppSettings';
 import { TranslationOutputPanel } from './features/translation/components/TranslationOutputPanel';
+import { SingleModelSelect } from './features/translation/components/SingleModelSelect';
 import { usePersistedTargetLanguages } from './features/translation/hooks/usePersistedTargetLanguages';
 import { useTranslationRunner } from './features/translation/hooks/useTranslationRunner';
 import {
@@ -17,7 +17,6 @@ const App: React.FC = () => {
   const [targetLanguages, setTargetLanguages, hasLoadedPersistedLanguages] =
     usePersistedTargetLanguages();
   const {
-    saveSettings,
     selectActiveModel,
     settings,
     settingsLoaded,
@@ -56,13 +55,16 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="flex h-[100dvh] flex-col overflow-hidden bg-background text-foreground md:overflow-hidden">
-      <Header
-        enabledModels={enabledModels}
-        currentModel={isReady ? currentModel : undefined}
-        activeModelKey={isReady ? settings.activeModelKey : ''}
-        onModelSelect={selectActiveModel}
-      />
+    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background text-foreground md:overflow-hidden">
+      <div className="mx-auto flex w-full max-w-[1800px] shrink-0 items-center justify-end border-b border-border/60 px-3 py-2 sm:px-6">
+        <SingleModelSelect
+          enabledModels={enabledModels}
+          currentModel={isReady ? currentModel : undefined}
+          activeModelKey={isReady ? settings.activeModelKey : ''}
+          onModelSelect={selectActiveModel}
+          triggerClassName="h-9 w-full sm:w-auto"
+        />
+      </div>
 
       <main className="relative mx-auto w-full max-w-[1800px] flex-1 overflow-y-auto overflow-hidden md:overflow-hidden">
         {!isReady ? (

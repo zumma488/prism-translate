@@ -24,6 +24,7 @@ Return the response strictly as a JSON array with this schema:
 
 export interface LLMRequest {
   text: string;
+  sourceLanguage?: string;
   targetLanguages: string[];
   provider: ProviderConfig;
   modelId: string;
@@ -47,14 +48,18 @@ function resolveRequestTimeoutMs() {
 }
 
 export async function translateText(request: LLMRequest): Promise<TranslationResult[]> {
-  const { text, targetLanguages, provider, modelId } = request;
+  const { text, sourceLanguage, targetLanguages, provider, modelId } = request;
   const requestTimeoutMs = resolveRequestTimeoutMs();
 
   if (!provider.credentials?.apiKey && provider.providerType !== 'ollama') {
     throw new Error('API key is missing');
   }
 
-  const prompt = `Translate this text: "${text}" into these languages: ${targetLanguages.join(', ')}.`;
+  const sourceInstruction =
+    sourceLanguage && sourceLanguage !== 'auto'
+      ? ` from ${sourceLanguage}`
+      : '';
+  const prompt = `Translate this text${sourceInstruction}: "${text}" into these languages: ${targetLanguages.join(', ')}.`;
   const model = createModel(provider, modelId);
   const { text: responseText } = await generateText({
     model,

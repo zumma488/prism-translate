@@ -46,6 +46,7 @@ interface SharedExecutionParams {
   providers: ProviderConfig[];
   enabledModels: EnabledModelMeta[];
   executionMode: TranslationExecutionMode;
+  sourceLanguage?: string;
   tasksTargetLanguages: string[];
   existingTaskViews?: TranslationTaskView[];
   existingResults?: TranslationResult[];
@@ -60,6 +61,7 @@ export interface ExecuteFullTranslationFlowParams {
   providers: ProviderConfig[];
   enabledModels: EnabledModelMeta[];
   executionMode: TranslationExecutionMode;
+  sourceLanguage?: string;
   onProgress?: (taskViews: TranslationTaskView[], results: TranslationResult[]) => void;
 }
 
@@ -83,9 +85,14 @@ function resolveTaskExecutionMode(
   return resolveProviderExecutionMode(task.provider, globalExecutionMode);
 }
 
-async function runBrowserDirectTask(task: ResolvedTranslationTask, inputText: string) {
+async function runBrowserDirectTask(
+  task: ResolvedTranslationTask,
+  inputText: string,
+  sourceLanguage?: string,
+) {
   const results = await translateText({
     text: inputText,
+    sourceLanguage,
     targetLanguages: [task.lang],
     provider: task.provider,
     modelId: task.modelId,
@@ -104,9 +111,14 @@ async function runBrowserDirectTask(task: ResolvedTranslationTask, inputText: st
   } satisfies TranslationResult;
 }
 
-async function runServerProxyTask(task: ResolvedTranslationTask, inputText: string) {
+async function runServerProxyTask(
+  task: ResolvedTranslationTask,
+  inputText: string,
+  sourceLanguage?: string,
+) {
   const payload: SingleTranslationRequestPayload = {
     text: inputText,
+    sourceLanguage,
     targetLanguage: task.lang,
     provider: task.provider,
     modelId: task.modelId,
@@ -134,12 +146,13 @@ async function executeTask(
   task: ResolvedTranslationTask,
   inputText: string,
   executionMode: TranslationExecutionMode,
+  sourceLanguage?: string,
 ) {
   if (executionMode === 'server-proxy') {
-    return runServerProxyTask(task, inputText);
+    return runServerProxyTask(task, inputText, sourceLanguage);
   }
 
-  return runBrowserDirectTask(task, inputText);
+  return runBrowserDirectTask(task, inputText, sourceLanguage);
 }
 
 function mergeTaskViews(existingTaskViews: TranslationTaskView[], additions: TranslationTaskView[]) {
@@ -180,6 +193,7 @@ async function executeTranslationFlow({
   providers: _providers,
   enabledModels,
   executionMode,
+  sourceLanguage,
   tasksTargetLanguages,
   existingTaskViews = [],
   existingResults = [],
@@ -265,7 +279,12 @@ async function executeTranslationFlow({
         }));
 
         try {
-          const rawResult = await executeTask(task, inputText, taskExecutionMode);
+          const rawResult = await executeTask(
+            task,
+            inputText,
+            taskExecutionMode,
+            sourceLanguage,
+          );
           const result: TranslationResult = {
             ...rawResult,
             taskKey: task.taskKey,

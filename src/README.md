@@ -8,6 +8,7 @@
 
 The current repository uses a mixed structure:
 - `app/` owns App Router routes and API handlers.
+- `app/(workspace)/` owns the routed translation workspace shell for `/` and `/compare`.
 - `server/` owns server-side execution boundaries.
 - `src/` remains the main home for client logic and shared frontend code.
 
@@ -15,7 +16,8 @@ The current repository uses a mixed structure:
 
 `src/` currently owns:
 - client UI composition
-- page-level orchestration in `App.tsx`
+- ordinary translation page composition under `src/features/translation/components/`
+- comparison-workspace orchestration in `App.tsx`
 - feature modules under `src/features/`
 - reusable UI components under `src/components/`
 - provider metadata and static configuration under `src/config/`
@@ -55,6 +57,7 @@ Important entry points around this directory:
 ## Adjacent Modules
 
 - `../app/` provides routes, layout, and API handlers.
+- `../app/(workspace)/` provides the shared translation navigation for `/` and `/compare`.
 - `../app/settings/` provides the routed settings center shell and page entrypoints, including `/settings/general`, `/settings/languages`, `/settings/providers`, `/settings/providers/select`, `/settings/providers/new`, `/settings/providers/[providerId]`, `/settings/providers/models`, and `/settings/about`.
 - `../server/` provides translation and provider execution logic behind the API layer.
 - `./features/` defines business-oriented frontend capabilities.

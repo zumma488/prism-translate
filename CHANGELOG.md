@@ -6,6 +6,20 @@ The format is based on Keep a Changelog, and this project generally follows Sema
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-06-21
+
+### Added
+
+- Ordinary single-model translation home page at `/` with source-language selection, target-language selection, model selection, and single-result output.
+- Shared translation workspace navigation layout for `/` and `/compare`.
+- `/compare` route for the existing multi-language, multi-model comparison workspace.
+- Optional source-language propagation through browser-direct and server-proxy translation execution.
+
+### Changed
+
+- Moved the multi-language, multi-model comparison workspace off the home page and into `/compare`.
+- Kept the settings center on its own routed shell so `/settings` does not inherit translation workspace navigation.
+
 ## [0.3.0] - 2026-05-20
 
 ### Added

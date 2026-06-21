@@ -4,12 +4,13 @@
 
 ## Purpose
 
-`src/features/translation/` owns the core translation workflow in Prism Translate. It turns one source input into translation tasks for different target languages and model combinations, then organizes results for comparison.
+`src/features/translation/` owns the core translation workflow in Prism Translate. It supports the ordinary single-model translation page on `/` and the multi-language, multi-model comparison workspace on `/compare`.
 
 ## Current Responsibilities
 
 This module currently owns:
 - source text workflow behavior
+- ordinary single-source-language, single-target-language translation UI
 - target language selection and persistence coordination
 - language-to-model binding resolution
 - translation task creation
@@ -34,6 +35,8 @@ Translation behavior currently spans:
 - `src/features/translation/components/`
 - `src/features/translation/hooks/`
 - `src/features/translation/services/`
+- `app/(workspace)/page.tsx`
+- `app/(workspace)/compare/page.tsx`
 - `app/api/translate/task/route.ts`
 - `src/components/TranslationInput.tsx`
 - `src/App.tsx`

@@ -1,4 +1,7 @@
 {
+  "common": {
+    "loading": "載入中..."
+  },
   "header": {
     "title": "AI 翻譯器",
     "selectModel": "選擇模型",
@@ -8,6 +11,18 @@
     "noModels": "未啟用任何模型。",
     "language": "語言",
     "manageModels": "管理模型"
+  },
+  "workspace": {
+    "nav": {
+      "title": "翻譯工作區",
+      "translate": "普通翻譯",
+      "compare": "比較翻譯"
+    }
+  },
+  "simpleTranslation": {
+    "sourceLanguage": "來源語言",
+    "targetLanguage": "目標語言",
+    "swapLanguages": "交換語言"
   },
   "translation": {
     "input": {

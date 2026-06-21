@@ -141,6 +141,7 @@ export interface TranslationRequestPayload {
 
 export interface SingleTranslationRequestPayload {
   text: string;
+  sourceLanguage?: string;
   targetLanguage: string;
   provider: ProviderConfig;
   modelId: string;

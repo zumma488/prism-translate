@@ -22,6 +22,7 @@ interface UseTranslationRunnerParams {
   enabledModels: EnabledModelMeta[];
   executionMode: TranslationExecutionMode;
   hasActiveModel: boolean;
+  sourceLanguage?: string;
   onMissingModel: () => void;
   onError: (message: string) => void;
 }
@@ -34,6 +35,7 @@ export function useTranslationRunner({
   enabledModels,
   executionMode,
   hasActiveModel,
+  sourceLanguage,
   onMissingModel,
   onError,
 }: UseTranslationRunnerParams) {
@@ -68,6 +70,7 @@ export function useTranslationRunner({
         providers,
         enabledModels,
         executionMode,
+        sourceLanguage,
         onProgress: (nextTaskViews, nextResults) => {
           setTaskViews(nextTaskViews);
           setTranslations(nextResults);
@@ -136,6 +139,7 @@ export function useTranslationRunner({
         providers,
         enabledModels,
         executionMode,
+        sourceLanguage,
         existingTaskViews: nextTaskViews,
         existingResults: nextTranslations,
         onProgress: (nextTaskViews, nextResults) => {

@@ -1,4 +1,7 @@
 {
+  "common": {
+    "loading": "Loading..."
+  },
   "header": {
     "title": "AI Translator",
     "selectModel": "Select Model",
@@ -8,6 +11,18 @@
     "settings": "Settings",
     "noModels": "No models enabled.",
     "language": "Language"
+  },
+  "workspace": {
+    "nav": {
+      "title": "Translation workspace",
+      "translate": "Translate",
+      "compare": "Compare"
+    }
+  },
+  "simpleTranslation": {
+    "sourceLanguage": "Source language",
+    "targetLanguage": "Target language",
+    "swapLanguages": "Swap languages"
   },
   "translation": {
     "input": {

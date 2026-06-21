@@ -29,6 +29,7 @@ import {
   Languages,
   LoaderCircle,
   LucideIcon,
+  Menu,
   Moon,
   Monitor,
   Flame,
@@ -127,6 +128,7 @@ const ICONS = {
   droplets: Droplets,
   rocket: Rocket,
   wind: Wind,
+  menu: Menu,
 } as const satisfies Record<string, LucideIcon>
 
 type IconName = keyof typeof ICONS

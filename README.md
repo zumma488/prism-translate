@@ -4,7 +4,7 @@
   <a href="./README.zh.md">简体中文</a> | <b>English</b>
 </p>
 
-Prism Translate is a multi-language, multi-model, multi-provider translation comparison workspace. One input can be translated by multiple models, target languages can bind to different model sets, and results are presented for side-by-side quality comparison.
+Prism Translate is an AI translation workspace with a focused single-translation home page and a routed multi-language, multi-model comparison workspace. One input can be translated normally with one model and one target language, or compared across multiple models and target-language bindings on `/compare`.
 
 <p align="center">
   <a href="https://prism-translate.vercel.app/"><b>Live Demo</b></a>
@@ -13,6 +13,8 @@ Prism Translate is a multi-language, multi-model, multi-provider translation com
 ## Features
 
 - Compare multiple model outputs for the same source text.
+- Use `/` for ordinary single-model translation with source-language selection.
+- Use `/compare` for multi-language and multi-model translation comparison.
 - Bind different model sets to different target languages.
 - Configure hosted providers and OpenAI-compatible endpoints.
 - Manage provider settings, fetched model lists, defaults, language bindings, import/export, and execution mode from a routed settings center.
@@ -25,6 +27,7 @@ The current codebase is a hybrid of active runtime structure and ongoing documen
 
 - `app/`
   - Next.js App Router entrypoints.
+  - Owns the translation workspace route group where `/` renders ordinary translation and `/compare` renders the comparison workspace.
   - Owns route files, layout, global styles, and API route handlers such as `app/api/translate/stream/route.ts`, `app/api/translate/task/route.ts`, and `app/api/providers/models/route.ts`.
   - Also owns the routed settings center under `app/settings/*`, including general, languages, providers, and about pages plus provider selection, create/edit, and model management routes.
 - `server/`
