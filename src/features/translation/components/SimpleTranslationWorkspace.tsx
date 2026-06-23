@@ -20,7 +20,18 @@ import {
 } from '@/features/translation/services/translationOrchestrator';
 import TranslationCard from '@/features/translation/components/TranslationCard';
 import { SingleModelSelect } from '@/features/translation/components/SingleModelSelect';
+import { TranslationSnapshotMenu } from '@/features/translation/components/TranslationSnapshotMenu';
 import { AppStatus, type LanguageConfig } from '@/types';
+import {
+  createTranslationSnapshotId,
+  loadTranslationDraft,
+  loadTranslationSnapshots,
+  persistTranslationDraft,
+  persistTranslationSnapshot,
+  toSnapshotLanguageConfig,
+  type SimpleTranslationStructureSnapshot,
+  type TranslationSnapshotCacheEntry,
+} from '@/features/translation/services/translationSessionCache';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Label } from '@/components/ui/label';
@@ -43,6 +54,7 @@ export function SimpleTranslationWorkspace() {
   const [sourceLanguage, setSourceLanguage] = useState(AUTO_SOURCE_LANGUAGE);
   const [targetLanguage, setTargetLanguage] = useState('Chinese');
   const [hasLoadedPreferences, setHasLoadedPreferences] = useState(false);
+  const [snapshots, setSnapshots] = useState<TranslationSnapshotCacheEntry[]>([]);
   const [persistedTargetLanguages, , hasLoadedPersistedLanguages] =
     usePersistedTargetLanguages();
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
@@ -68,7 +80,9 @@ export function SimpleTranslationWorkspace() {
   const {
     status,
     taskViews,
+    translations,
     translate,
+    restoreTranslationState,
   } = useTranslationRunner({
     targetLanguages,
     languageModels: singleLanguageModels,
@@ -89,8 +103,21 @@ export function SimpleTranslationWorkspace() {
 
     setSourceLanguage(loadSimpleSourceLanguage());
     setTargetLanguage(loadSimpleTargetLanguage(persistedTargetLanguages));
+    const draft = loadTranslationDraft('simple');
+    if (draft) {
+      setInputText(draft.inputText);
+    }
+    setSnapshots(loadTranslationSnapshots('simple'));
     setHasLoadedPreferences(true);
   }, [hasLoadedPersistedLanguages, persistedTargetLanguages]);
+
+  useEffect(() => {
+    if (!hasLoadedPreferences) {
+      return;
+    }
+
+    persistTranslationDraft('simple', inputText);
+  }, [hasLoadedPreferences, inputText]);
 
   useEffect(() => {
     if (!hasLoadedPreferences) {
@@ -112,8 +139,46 @@ export function SimpleTranslationWorkspace() {
     textAreaRef.current?.focus();
   }, []);
 
-  const handleTranslate = () => {
-    void translate(inputText);
+  const handleTranslate = async () => {
+    const result = await translate(inputText);
+
+    if (!result || result.status !== AppStatus.SUCCESS) {
+      return;
+    }
+
+    const now = new Date().toISOString();
+    const targetConfig = resolveLanguageConfig(targetLanguage);
+    const structureSnapshot: SimpleTranslationStructureSnapshot = {
+      sourceLanguage,
+      sourceLanguageLabel:
+        sourceLanguage === AUTO_SOURCE_LANGUAGE
+          ? t('translation.input.autoDetect')
+          : formatLanguageName(resolveLanguageConfig(sourceLanguage)),
+      targetLanguage,
+      targetLanguageLabel: formatLanguageName(targetConfig),
+      targetLanguageConfig: toSnapshotLanguageConfig(targetConfig),
+      modelKey: activeModelKey,
+      modelId: currentModel?.modelId || '',
+      modelName: currentModel?.modelName || '',
+      providerId: currentModel?.provider.id || '',
+      providerName: currentModel?.providerName || '',
+    };
+    const nextSnapshots = persistTranslationSnapshot(
+      'simple',
+      {
+        id: createTranslationSnapshotId('simple'),
+        createdAt: now,
+        updatedAt: now,
+        inputText,
+        status: result.status,
+        taskViews: result.taskViews,
+        translations: result.translations,
+        structureSnapshot,
+      },
+      settings.translationCacheLimit,
+    );
+
+    setSnapshots(nextSnapshots);
   };
 
   const handleSwapLanguages = () => {
@@ -136,6 +201,17 @@ export function SimpleTranslationWorkspace() {
   };
 
   const activeTaskView = taskViews[0];
+
+  const handleSnapshotSelect = (snapshot: TranslationSnapshotCacheEntry) => {
+    setInputText(snapshot.inputText);
+    restoreTranslationState({
+      nextTaskViews: snapshot.taskViews,
+      nextTranslations: snapshot.translations,
+      nextStatus: AppStatus.SUCCESS,
+      submittedInputText: snapshot.inputText,
+    });
+    persistTranslationDraft('simple', snapshot.inputText);
+  };
 
   return (
     <div className="mx-auto flex h-full min-h-0 w-full max-w-[1800px] flex-col px-3 py-3 sm:px-6 sm:py-5">
@@ -209,6 +285,12 @@ export function SimpleTranslationWorkspace() {
                 </div>
 
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <TranslationSnapshotMenu
+                    snapshots={snapshots}
+                    onSelectSnapshot={handleSnapshotSelect}
+                    triggerClassName="h-10 gap-2 shadow-none"
+                  />
+
                   <SingleModelSelect
                     enabledModels={enabledModels}
                     currentModel={currentModel}

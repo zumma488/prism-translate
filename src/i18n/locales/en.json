@@ -79,6 +79,11 @@
       },
       "showMore": "Show more",
       "showLess": "Show less"
+    },
+    "cache": {
+      "recentRecords": "Recent records",
+      "empty": "No successful translations yet.",
+      "untitled": "Untitled translation"
     }
   },
   "settings": {
@@ -105,6 +110,12 @@
       "browserDirectRisk": "API keys and request traffic stay in the browser context. Treat this as a convenience mode, not secret-grade protection.",
       "serverProxy": "Server proxy",
       "serverProxyHint": "Send requests to the app server first, then let the server forward them upstream. Useful for deployed, proxied, or restricted networks."
+    },
+    "translationCache": {
+      "title": "Recent translation records",
+      "description": "Choose how many successful translation snapshots each workspace keeps locally.",
+      "limitLabel": "Record count",
+      "limitHint": "Allowed range: {{min}}-{{max}}. Draft input is still stored as one local draft per page."
     },
     "searchModels": "Search models...",
     "importConfig": "Import Config",

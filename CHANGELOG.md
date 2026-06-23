@@ -14,11 +14,13 @@ The format is based on Keep a Changelog, and this project generally follows Sema
 - Shared translation workspace navigation layout for `/` and `/compare`.
 - `/compare` route for the existing multi-language, multi-model comparison workspace.
 - Optional source-language propagation through browser-direct and server-proxy translation execution.
+- Configurable recent translation snapshots and per-page input drafts for ordinary and comparison workspaces.
 
 ### Changed
 
 - Moved the multi-language, multi-model comparison workspace off the home page and into `/compare`.
 - Kept the settings center on its own routed shell so `/settings` does not inherit translation workspace navigation.
+- General settings now include the number of successful translation snapshots to retain locally.
 
 ## [0.3.0] - 2026-05-20
 

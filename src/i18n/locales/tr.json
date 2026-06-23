@@ -35,6 +35,11 @@
       "listen": "Dinle",
       "showMore": "Daha fazla göster",
       "showLess": "Daha az göster"
+    },
+    "cache": {
+      "recentRecords": "Son kayıtlar",
+      "empty": "Henüz başarılı çeviri yok.",
+      "untitled": "Başlıksız çeviri"
     }
   },
   "settings": {
@@ -42,6 +47,12 @@
     "connectProvider": "Sağlayıcı Bağla",
     "editProvider": "Sağlayıcı Düzenle",
     "description": "AI sağlayıcı ayarlarını ve modelleri yönetin",
+    "translationCache": {
+      "title": "Son çeviri kayıtları",
+      "description": "Her çalışma alanının yerelde kaç başarılı çeviri anlık görüntüsü tutacağını seçin.",
+      "limitLabel": "Kayıt sayısı",
+      "limitHint": "İzin verilen aralık: {{min}}-{{max}}. Girdi taslağı her sayfa için tek bir yerel taslak olarak saklanmaya devam eder."
+    },
     "searchModels": "Model ara...",
     "importConfig": "Yapılandırmayı İçe Aktar",
     "exportConfig": "Yapılandırmayı Dışa Aktar",

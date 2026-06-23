@@ -79,6 +79,11 @@
       },
       "showMore": "展開",
       "showLess": "收合"
+    },
+    "cache": {
+      "recentRecords": "最近記錄",
+      "empty": "還沒有成功翻譯記錄。",
+      "untitled": "未命名翻譯"
     }
   },
   "settings": {
@@ -96,6 +101,12 @@
       "browserDirectRisk": "API Key 與請求流量仍位於瀏覽器上下文中。這是便利模式，不應視為高等級金鑰保護方案。",
       "serverProxy": "伺服器轉發",
       "serverProxyHint": "先請求應用伺服器，再由伺服器轉發到上游。適合部署環境、代理環境或網路受限環境。"
+    },
+    "translationCache": {
+      "title": "最近翻譯記錄",
+      "description": "設定每個翻譯工作區在本機保留多少筆成功翻譯快照。",
+      "limitLabel": "記錄數量",
+      "limitHint": "允許範圍：{{min}}-{{max}}。輸入草稿仍然每個頁面只保留一筆。"
     },
     "searchModels": "搜尋模型...",
     "importConfig": "匯入設定",

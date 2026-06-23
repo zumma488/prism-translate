@@ -1,6 +1,7 @@
 import type { AppSettings, ProviderConfig } from '@/types';
 import { isExecutionMode, validateProviders } from '@/services/providerConfigValidation';
 import { normalizeProviders, normalizeSettingsProviders } from '@/services/modelIdentity';
+import { normalizeTranslationCacheLimit } from '@/features/settings/services/settingsPersistence';
 
 const FILE_EXTENSION = '.prism';
 
@@ -49,6 +50,9 @@ function parseImportedSettings(text: string): ImportResult {
       executionMode: isExecutionMode(parsed.executionMode)
         ? parsed.executionMode
         : 'browser-direct',
+      translationCacheLimit: normalizeTranslationCacheLimit(
+        parsed.translationCacheLimit,
+      ),
     },
   };
 }

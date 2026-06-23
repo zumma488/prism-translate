@@ -11,13 +11,30 @@ export const SETTINGS_STORAGE_KEY_V6 = 'ai-translator-settings-v6';
 export const SETTINGS_STORAGE_KEY_V4 = 'ai-translator-settings-v4';
 export const SETTINGS_STORAGE_KEY_V3 = 'ai-translator-settings-v3';
 export const SETTINGS_STORAGE_KEY_V2 = 'ai-translator-settings-v2';
+export const DEFAULT_TRANSLATION_CACHE_LIMIT = 1;
+export const MIN_TRANSLATION_CACHE_LIMIT = 1;
+export const MAX_TRANSLATION_CACHE_LIMIT = 20;
 
 export const EMPTY_INITIAL_SETTINGS: AppSettings = {
   activeModelKey: '',
   providers: [],
   languageModels: {},
   executionMode: 'browser-direct',
+  translationCacheLimit: DEFAULT_TRANSLATION_CACHE_LIMIT,
 };
+
+export function normalizeTranslationCacheLimit(value: unknown) {
+  const numericValue = Number(value);
+
+  if (!Number.isFinite(numericValue)) {
+    return DEFAULT_TRANSLATION_CACHE_LIMIT;
+  }
+
+  return Math.min(
+    MAX_TRANSLATION_CACHE_LIMIT,
+    Math.max(MIN_TRANSLATION_CACHE_LIMIT, Math.trunc(numericValue)),
+  );
+}
 
 export function migrateLanguageModels(parsed: Record<string, unknown>) {
   if (parsed.languageModels && typeof parsed.languageModels === 'object') {
@@ -32,7 +49,10 @@ export function migrateLanguageModels(parsed: Record<string, unknown>) {
 }
 
 function parseStoredSettings(raw: string): AppSettings | null {
-  const parsed = JSON.parse(raw) as AppSettings & { executionMode?: unknown };
+  const parsed = JSON.parse(raw) as AppSettings & {
+    executionMode?: unknown;
+    translationCacheLimit?: unknown;
+  };
   migrateLanguageModels(parsed as unknown as Record<string, unknown>);
 
   if (!validateProviders(parsed.providers)) {
@@ -48,6 +68,9 @@ function parseStoredSettings(raw: string): AppSettings | null {
     executionMode: isExecutionMode(parsed.executionMode)
       ? parsed.executionMode
       : EMPTY_INITIAL_SETTINGS.executionMode,
+    translationCacheLimit: normalizeTranslationCacheLimit(
+      parsed.translationCacheLimit,
+    ),
   };
 }
 

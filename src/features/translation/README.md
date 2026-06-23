@@ -16,6 +16,7 @@ This module currently owns:
 - translation task creation
 - task-view state creation and ordering
 - execution-mode-aware translation coordination
+- local input-draft and recent successful translation snapshot persistence
 - incremental translation when users add target languages after a completed run
 - result grouping, sorting, and comparison display support
 

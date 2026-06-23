@@ -33,6 +33,11 @@
       "listen": "読み上げ",
       "showMore": "もっと見る",
       "showLess": "折りたたむ"
+    },
+    "cache": {
+      "recentRecords": "最近の記録",
+      "empty": "成功した翻訳はまだありません。",
+      "untitled": "無題の翻訳"
     }
   },
   "settings": {
@@ -40,6 +45,12 @@
     "connectProvider": "プロバイダーを接続",
     "editProvider": "プロバイダーを編集",
     "description": "AI プロバイダーの設定とモデルを管理",
+    "translationCache": {
+      "title": "最近の翻訳記録",
+      "description": "各ワークスペースがローカルに保持する成功した翻訳スナップショットの数を選択します。",
+      "limitLabel": "記録数",
+      "limitHint": "許可範囲: {{min}}-{{max}}。入力下書きは各ページに1件だけローカル保存されます。"
+    },
     "searchModels": "モデルを検索...",
     "importConfig": "設定をインポート",
     "exportConfig": "設定をエクスポート",

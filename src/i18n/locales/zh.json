@@ -77,6 +77,11 @@
       },
       "showMore": "展开",
       "showLess": "收起"
+    },
+    "cache": {
+      "recentRecords": "最近记录",
+      "empty": "还没有成功翻译记录。",
+      "untitled": "未命名翻译"
     }
   },
   "settings": {
@@ -94,6 +99,12 @@
       "browserDirectRisk": "API Key 和请求流量仍处于浏览器上下文中。这是便利模式，不应视为高等级密钥保护方案。",
       "serverProxy": "服务器转发",
       "serverProxyHint": "先请求应用服务端，再由服务端转发到上游。适合部署环境、代理环境或网络受限环境。"
+    },
+    "translationCache": {
+      "title": "最近翻译记录",
+      "description": "设置每个翻译工作区在本地保留多少条成功翻译快照。",
+      "limitLabel": "记录数量",
+      "limitHint": "允许范围：{{min}}-{{max}}。输入草稿仍然每个页面只保留一条。"
     },
     "searchModels": "搜索模型...",
     "importConfig": "导入配置",
