@@ -145,7 +145,7 @@ export function SimpleTranslationWorkspace() {
         </div>
       ) : (
         <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.88fr)]">
-          <section className="flex min-h-[420px] flex-col rounded-2xl border border-border/70 bg-card/82 shadow-[var(--shadow-soft)] backdrop-blur">
+          <section className="flex min-h-[420px] flex-col rounded-2xl border border-border/70 bg-card/82 backdrop-blur">
             <div className="grid gap-3 border-b border-border/70 p-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-end sm:p-4">
               <LanguageSelect
                 id="source-language"
@@ -183,7 +183,7 @@ export function SimpleTranslationWorkspace() {
                 onKeyDown={handleKeyDown}
                 maxLength={MAX_INPUT_LENGTH}
                 placeholder={t('translation.input.placeholder')}
-                className="min-h-[260px] flex-1 resize-none rounded-none border-0 bg-transparent p-4 text-base leading-relaxed shadow-none outline-none focus-visible:ring-0 sm:p-5 md:text-lg"
+                className="min-h-[260px] flex-1 resize-none rounded-none border-0 bg-transparent p-4 text-base leading-relaxed shadow-none outline-none sm:p-5 md:text-lg"
               />
 
               <div className="flex flex-col gap-3 border-t border-border/70 bg-muted/35 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">

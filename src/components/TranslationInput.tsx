@@ -115,14 +115,14 @@ const TranslationInput: React.FC<TranslationInputProps> = ({
 
   return (
     <div className="flex w-full flex-col bg-transparent p-3 sm:p-6 md:h-full md:w-1/2 md:overflow-y-auto md:pr-4">
-      <div className="flex flex-col rounded-2xl border border-border/70 bg-card/85 shadow-[var(--shadow-soft)] backdrop-blur transition-all duration-200 focus-within:border-ring/70 focus-within:ring-2 focus-within:ring-ring/20">
+      <div className="flex flex-col rounded-2xl border border-border/70 bg-card/85 backdrop-blur">
         <div className="relative">
           <Textarea
             ref={textAreaRef}
             value={inputText}
             onChange={(e) => onInputChange(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="min-h-[150px] w-full resize-none overflow-y-auto border-none bg-transparent p-4 text-base leading-relaxed text-foreground shadow-none outline-none placeholder:text-muted-foreground/50 focus-visible:ring-0 sm:p-5 md:p-6 md:text-lg"
+            className="min-h-[150px] w-full resize-none overflow-y-auto border-none bg-transparent p-4 text-base leading-relaxed text-foreground shadow-none outline-none placeholder:text-muted-foreground/50 sm:p-5 md:p-6 md:text-lg"
             placeholder={t('translation.input.placeholder')}
             maxLength={5000}
             rows={1}
