@@ -241,7 +241,7 @@ export function SimpleTranslationWorkspace() {
             </div>
           </section>
 
-          <section className="min-h-[320px] rounded-2xl border border-border/70 bg-background/75 p-3 shadow-[var(--shadow-soft)] sm:p-4">
+          <section className="min-h-[320px] bg-background p-3 sm:p-4">
             {activeTaskView ? (
               <TranslationCard
                 taskView={activeTaskView}

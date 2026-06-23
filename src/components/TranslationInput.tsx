@@ -26,6 +26,7 @@ interface TranslationInputProps {
   languageModels: Record<string, string[]>
   onLanguageModelChange: (lang: string, modelIds: string[]) => void
   defaultModelId: string
+  actionBeforeTranslate?: React.ReactNode
 }
 
 const TranslationInput: React.FC<TranslationInputProps> = ({
@@ -40,6 +41,7 @@ const TranslationInput: React.FC<TranslationInputProps> = ({
   languageModels,
   onLanguageModelChange,
   defaultModelId,
+  actionBeforeTranslate,
 }) => {
   const { t } = useTranslation()
   const [maxHeight, setMaxHeight] = useState(400)
@@ -150,13 +152,8 @@ const TranslationInput: React.FC<TranslationInputProps> = ({
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-2">
-              {/* Add Language Dropdown - Hidden when no languages available */}
-              <TargetLanguageSelector
-                selectedLanguages={targetLanguages}
-                status={status}
-                onSelectLanguage={toggleLanguage}
-              />
+            <div className="flex items-center justify-end gap-2 flex-wrap">
+              {actionBeforeTranslate}
 
               {/* Translate Button */}
               <Button
@@ -201,6 +198,11 @@ const TranslationInput: React.FC<TranslationInputProps> = ({
                 onModelChange={(modelIds) => onLanguageModelChange(lang, modelIds)}
               />
             ))}
+            <TargetLanguageSelector
+              selectedLanguages={targetLanguages}
+              status={status}
+              onSelectLanguage={toggleLanguage}
+            />
           </div>
         </div>
       </div>

@@ -47,11 +47,11 @@ const TargetLanguageSelector: React.FC<TargetLanguageSelectorProps> = ({
           variant="outline"
           size="sm"
           disabled={status === AppStatus.LOADING}
-          className="gap-1.5 h-8 px-3"
+          className="h-7 gap-1.5 rounded-md border-dashed border-border/80 bg-background/45 px-2.5 text-xs font-medium text-muted-foreground shadow-none hover:border-primary/45 hover:bg-background/75 hover:text-foreground disabled:border-border/50 disabled:bg-background/35"
           title={t('translation.input.addLanguage')}
         >
           <Icon name="add" size={16} />
-          <span className="hidden sm:inline">{t('translation.input.add')}</span>
+          <span className="hidden sm:inline">{t('translation.input.addLanguage')}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-52 p-0" align="end" side="top">
