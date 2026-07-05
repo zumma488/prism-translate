@@ -90,6 +90,7 @@ export interface AppSettings {
   activeModelKey: string;
   languageModels?: Record<string, string[]>;
   executionMode: TranslationExecutionMode;
+  translationCacheLimit: number;
 }
 
 export type TranslationExecutionMode = 'browser-direct' | 'server-proxy';
@@ -141,6 +142,7 @@ export interface TranslationRequestPayload {
 
 export interface SingleTranslationRequestPayload {
   text: string;
+  sourceLanguage?: string;
   targetLanguage: string;
   provider: ProviderConfig;
   modelId: string;

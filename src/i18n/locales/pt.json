@@ -35,6 +35,11 @@
       "listen": "Ouvir",
       "showMore": "Mostrar mais",
       "showLess": "Mostrar menos"
+    },
+    "cache": {
+      "recentRecords": "Registros recentes",
+      "empty": "Ainda não há traduções bem-sucedidas.",
+      "untitled": "Tradução sem título"
     }
   },
   "settings": {
@@ -42,6 +47,12 @@
     "connectProvider": "Conectar provedor",
     "editProvider": "Editar provedor",
     "description": "Gerencie as configurações do provedor de IA e modelos",
+    "translationCache": {
+      "title": "Registros recentes de tradução",
+      "description": "Escolha quantos snapshots de traduções bem-sucedidas cada workspace mantém localmente.",
+      "limitLabel": "Quantidade de registros",
+      "limitHint": "Intervalo permitido: {{min}}-{{max}}. O rascunho de entrada ainda é salvo como um rascunho local por página."
+    },
     "searchModels": "Pesquisar modelos...",
     "importConfig": "Importar configuração",
     "exportConfig": "Exportar configuração",

@@ -35,6 +35,11 @@
       "listen": "Escuchar",
       "showMore": "Mostrar más",
       "showLess": "Mostrar menos"
+    },
+    "cache": {
+      "recentRecords": "Registros recientes",
+      "empty": "Aún no hay traducciones exitosas.",
+      "untitled": "Traducción sin título"
     }
   },
   "settings": {
@@ -42,6 +47,12 @@
     "connectProvider": "Conectar proveedor",
     "editProvider": "Editar proveedor",
     "description": "Gestiona la configuración de proveedores de IA y modelos",
+    "translationCache": {
+      "title": "Registros de traducción recientes",
+      "description": "Elige cuántas instantáneas de traducciones exitosas conserva localmente cada espacio de trabajo.",
+      "limitLabel": "Cantidad de registros",
+      "limitHint": "Rango permitido: {{min}}-{{max}}. El borrador de entrada se guarda como un único borrador local por página."
+    },
     "searchModels": "Buscar modelos...",
     "importConfig": "Importar configuración",
     "exportConfig": "Exportar configuración",

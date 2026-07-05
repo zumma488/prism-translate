@@ -57,6 +57,7 @@ describe('settingsPersistence', () => {
         German: ['openai:gpt-4o'],
       },
       executionMode: 'browser-direct',
+      translationCacheLimit: 1,
     });
   });
 
@@ -81,6 +82,7 @@ describe('settingsPersistence', () => {
       ],
       languageModels: {},
       executionMode: 'browser-direct',
+      translationCacheLimit: 1,
     });
   });
 
@@ -120,6 +122,7 @@ describe('settingsPersistence', () => {
         French: ['openai:gpt-4o'],
       },
       executionMode: 'browser-direct',
+      translationCacheLimit: 1,
     });
   });
 
@@ -159,6 +162,7 @@ describe('settingsPersistence', () => {
         French: ['openai:gpt-4o'],
       },
       executionMode: 'server-proxy',
+      translationCacheLimit: 3,
     };
 
     await persistSettings(settings);
@@ -181,6 +185,7 @@ describe('settingsPersistence', () => {
       providers: [provider],
       languageModels: {},
       executionMode: 'browser-direct',
+      translationCacheLimit: 1,
     });
   });
 
@@ -191,12 +196,35 @@ describe('settingsPersistence', () => {
         providers: [provider],
         languageModels: {},
         executionMode: 'browser-direct',
+        translationCacheLimit: 1,
       }),
     ).toEqual({
       activeModelKey: 'openai:gpt-4o',
       providers: [provider],
       languageModels: {},
       executionMode: 'browser-direct',
+      translationCacheLimit: 1,
+    });
+  });
+
+  it('normalizes invalid translation cache limits to the default', async () => {
+    localStorage.setItem(
+      SETTINGS_STORAGE_KEY_V6,
+      JSON.stringify({
+        activeModelKey: 'openai:gpt-4o',
+        providers: [provider],
+        languageModels: {},
+        executionMode: 'browser-direct',
+        translationCacheLimit: 'not-a-number',
+      }),
+    );
+
+    await expect(loadPersistedSettings()).resolves.toEqual({
+      activeModelKey: 'openai:gpt-4o',
+      providers: [provider],
+      languageModels: {},
+      executionMode: 'browser-direct',
+      translationCacheLimit: 1,
     });
   });
 

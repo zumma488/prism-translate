@@ -8,6 +8,7 @@ export const maxDuration = 120;
 
 const requestSchema = z.object({
   text: z.string().min(1),
+  sourceLanguage: z.string().min(1).optional(),
   targetLanguage: z.string().min(1),
   provider: providerSchema,
   modelId: z.string().min(1),
@@ -20,6 +21,7 @@ export async function POST(request: Request) {
     const payload = requestSchema.parse(await request.json());
     const results = await translateText({
       text: payload.text,
+      sourceLanguage: payload.sourceLanguage,
       targetLanguages: [payload.targetLanguage],
       provider: payload.provider,
       modelId: payload.modelId,

@@ -14,6 +14,12 @@ import {
 } from '@/features/translation/services/translationExecutionService';
 import { resolveTargetLanguageChangeDecision } from '@/features/translation/services/translationRunnerDecision';
 
+interface TranslationRunnerResult {
+  taskViews: TranslationTaskView[];
+  translations: TranslationResult[];
+  status: AppStatus.SUCCESS | AppStatus.ERROR;
+}
+
 interface UseTranslationRunnerParams {
   targetLanguages: string[];
   languageModels: Record<string, string[]>;
@@ -22,6 +28,7 @@ interface UseTranslationRunnerParams {
   enabledModels: EnabledModelMeta[];
   executionMode: TranslationExecutionMode;
   hasActiveModel: boolean;
+  sourceLanguage?: string;
   onMissingModel: () => void;
   onError: (message: string) => void;
 }
@@ -34,6 +41,7 @@ export function useTranslationRunner({
   enabledModels,
   executionMode,
   hasActiveModel,
+  sourceLanguage,
   onMissingModel,
   onError,
 }: UseTranslationRunnerParams) {
@@ -43,14 +51,14 @@ export function useTranslationRunner({
   const [status, setStatus] = useState<AppStatus>(AppStatus.IDLE);
   const [lastSubmittedInputText, setLastSubmittedInputText] = useState('');
 
-  const translate = async (inputText: string) => {
+  const translate = async (inputText: string): Promise<TranslationRunnerResult | null> => {
     if (!inputText.trim()) {
-      return;
+      return null;
     }
 
     if (!hasActiveModel) {
       onMissingModel();
-      return;
+      return null;
     }
 
     setStatus(AppStatus.LOADING);
@@ -68,6 +76,7 @@ export function useTranslationRunner({
         providers,
         enabledModels,
         executionMode,
+        sourceLanguage,
         onProgress: (nextTaskViews, nextResults) => {
           setTaskViews(nextTaskViews);
           setTranslations(nextResults);
@@ -75,9 +84,16 @@ export function useTranslationRunner({
       });
 
       const hasErrors = result.taskViews.some((task) => task.status === 'error');
+      const nextStatus = hasErrors ? AppStatus.ERROR : AppStatus.SUCCESS;
       setTaskViews(result.taskViews);
       setTranslations(result.results);
-      setStatus(hasErrors ? AppStatus.ERROR : AppStatus.SUCCESS);
+      setStatus(nextStatus);
+
+      return {
+        taskViews: result.taskViews,
+        translations: result.results,
+        status: nextStatus,
+      };
     } catch (error) {
       console.error(error);
       setStatus(AppStatus.ERROR);
@@ -86,6 +102,7 @@ export function useTranslationRunner({
           error: error instanceof Error ? error.message : t('errors.unknown'),
         }),
       );
+      return null;
     }
   };
 
@@ -136,6 +153,7 @@ export function useTranslationRunner({
         providers,
         enabledModels,
         executionMode,
+        sourceLanguage,
         existingTaskViews: nextTaskViews,
         existingResults: nextTranslations,
         onProgress: (nextTaskViews, nextResults) => {
@@ -165,5 +183,27 @@ export function useTranslationRunner({
     translations,
     translate,
     handleTargetLanguagesChange,
+    restoreTranslationState: ({
+      nextTaskViews,
+      nextTranslations,
+      nextStatus,
+      submittedInputText,
+    }: {
+      nextTaskViews: TranslationTaskView[];
+      nextTranslations: TranslationResult[];
+      nextStatus: AppStatus;
+      submittedInputText?: string;
+    }) => {
+      setTaskViews(nextTaskViews);
+      setTranslations(nextTranslations);
+      setStatus(nextStatus);
+      setLastSubmittedInputText(submittedInputText || '');
+    },
+    resetTranslationState: () => {
+      setTaskViews([]);
+      setTranslations([]);
+      setStatus(AppStatus.IDLE);
+      setLastSubmittedInputText('');
+    },
   };
 }

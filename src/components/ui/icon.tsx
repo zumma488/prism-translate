@@ -28,7 +28,9 @@ import {
   GitMerge,
   Languages,
   LoaderCircle,
+  History,
   LucideIcon,
+  Menu,
   Moon,
   Monitor,
   Flame,
@@ -114,6 +116,7 @@ const ICONS = {
   close: X,
   help: CircleHelp,
   question_mark: CircleHelp,
+  history: History,
   square_plus: SquarePlus,
   add_circle_outline: CirclePlus,
   download_for_offline: FileDown,
@@ -127,6 +130,7 @@ const ICONS = {
   droplets: Droplets,
   rocket: Rocket,
   wind: Wind,
+  menu: Menu,
 } as const satisfies Record<string, LucideIcon>
 
 type IconName = keyof typeof ICONS

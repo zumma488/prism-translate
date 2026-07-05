@@ -39,7 +39,7 @@ const TranslationGroup: React.FC<TranslationGroupProps> = ({
     }
 
     return (
-        <Card className="group relative flex flex-row overflow-hidden hover:shadow-md hover:border-primary/30 transition-all duration-200 p-0 gap-0">
+        <Card className="group relative flex flex-row overflow-hidden shadow-none hover:border-primary/30 transition-colors duration-200 p-0 gap-0">
             <div
                 className="w-1 sm:w-1.5 shrink-0"
                 style={{ backgroundColor: config.color }}

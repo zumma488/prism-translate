@@ -31,6 +31,8 @@ Current files include:
   - validation and fallback behavior
 - `translationStreamClient.ts`
   - translation stream request coordination with the API boundary for the streaming path
+- `translationSessionCache.ts`
+  - local input-draft persistence and recent successful translation snapshot lists
 
 ## Out Of Scope
 

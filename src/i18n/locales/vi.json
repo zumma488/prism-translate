@@ -35,6 +35,11 @@
       "listen": "Nghe",
       "showMore": "Xem thêm",
       "showLess": "Thu gọn"
+    },
+    "cache": {
+      "recentRecords": "Bản ghi gần đây",
+      "empty": "Chưa có bản dịch thành công.",
+      "untitled": "Bản dịch chưa đặt tên"
     }
   },
   "settings": {
@@ -42,6 +47,12 @@
     "connectProvider": "Kết nối nhà cung cấp",
     "editProvider": "Chỉnh sửa nhà cung cấp",
     "description": "Quản lý cài đặt nhà cung cấp AI và mô hình",
+    "translationCache": {
+      "title": "Bản ghi dịch gần đây",
+      "description": "Chọn số ảnh chụp bản dịch thành công mà mỗi workspace giữ cục bộ.",
+      "limitLabel": "Số bản ghi",
+      "limitHint": "Phạm vi cho phép: {{min}}-{{max}}. Bản nháp nhập liệu vẫn được lưu dưới dạng một bản nháp cục bộ cho mỗi trang."
+    },
     "searchModels": "Tìm mô hình...",
     "importConfig": "Nhập cấu hình",
     "exportConfig": "Xuất cấu hình",
